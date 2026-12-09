@@ -138,8 +138,15 @@ def run(param_defaults, gabor_param):
             ratio_y = 1
         print(ratio_x, ratio_y)
         parent_dir = os.path.dirname(movpath)
-        downsample_video_binary(movpath, visual_coverage, analysis_coverage, shape=(ny, nx), chunk_size=1000,
-                                ratios=(ratio_x, ratio_y))
+        try:
+            downsample_video_binary(
+                movpath, visual_coverage, analysis_coverage, shape=(ny, nx),
+                chunk_size=1000, ratios=(ratio_x, ratio_y),
+                screen_shape=(int(param_entries["screen_x"].get()),
+                              int(param_entries["screen_y"].get())),
+            )
+        except InterruptedError:
+            return
         videodata = np.load(movpath[:-4] + '_downsampled.npy')
         videodata=videodata.astype(int)-np.logical_not(videodata).astype(int)
         waveletDecomposition(videodata, 0, sigmas, parent_dir, lib_path)
@@ -349,8 +356,15 @@ def run(param_defaults, gabor_param):
                     ratio_x = 1
                     ratio_y = 1
 
-                downsample_video_binary(movpath, visual_coverage, analysis_coverage, shape=(ny, nx), chunk_size=1000,
-                                        ratios=(ratio_x, ratio_y))
+                try:
+                    downsample_video_binary(
+                        movpath, visual_coverage, analysis_coverage,
+                        shape=(ny, nx), chunk_size=1000,
+                        ratios=(ratio_x, ratio_y),
+                        screen_shape=(screen_x, screen_y),
+                    )
+                except InterruptedError:
+                    return
                 videodata = np.load(movpath[:-4] + '_downsampled.npy')
                 waveletDecomposition(videodata, 0, sigmas, parent_dir, library_path=lib_path)
                 waveletDecomposition(videodata, 1, sigmas, parent_dir, library_path=lib_path)

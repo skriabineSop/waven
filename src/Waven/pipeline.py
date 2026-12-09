@@ -160,6 +160,7 @@ def prepare_stimulus_wavelets(
         shape=(analysis.ny, analysis.nx),
         chunk_size=chunk_size,
         ratios=(ratio_x, ratio_y),
+        screen_shape=(analysis.screen_x, analysis.screen_y),
     )
 
     downsampled_path = analysis.movie_path.with_name(

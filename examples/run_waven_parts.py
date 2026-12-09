@@ -128,10 +128,13 @@ if create_library:
     print(f"Created Gabor library: {library_path}")
 
 if prepare_wavelets:
-    output_dir = prepare_stimulus_wavelets(
-        config.analysis,
-        library_path=library_path,
-    )
+    try:
+        output_dir = prepare_stimulus_wavelets(
+            config.analysis,
+            library_path=library_path,
+        )
+    except InterruptedError as error:
+        sys.exit(str(error))
     print(f"Prepared wavelets in: {output_dir}")
 
 

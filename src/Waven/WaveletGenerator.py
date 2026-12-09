@@ -197,7 +197,9 @@ def getWTfromNPY3D(videodata, waveletLibrary, tp_w):
 
 
 
-def downsample_video_binary(path, visual_coverage, analysis_coverage, shape=(54, 135), chunk_size=1000,ratios=(1, 1)):
+def downsample_video_binary(path, visual_coverage, analysis_coverage,
+                            shape=(54, 135), chunk_size=1000, ratios=(1, 1),
+                            *, screen_shape):
     """
     Downsample the video stimulus.
 
@@ -207,11 +209,20 @@ def downsample_video_binary(path, visual_coverage, analysis_coverage, shape=(54,
     	Analysis Coverage (list): [azimuth left, azimuth right, elevation top , elevation bottom] in visual degree.
         Shape (nx, ny): downsampled size
         chunk size: for precessing effisciency, default 1000
+        screen_shape: configured screen (width, height) in pixels.
         ratio: if part of the screen is ignored
 
     Returns:
         saves the downsampled file at path
     """
+    from .stimulus_geometry import confirm_stimulus_geometry
+
+    if not confirm_stimulus_geometry(
+        path, screen_shape[0], screen_shape[1],
+        visual_coverage, analysis_coverage, shape[1], shape[0],
+    ):
+        raise InterruptedError("Stimulus downsampling cancelled by user.")
+
     frames = []
     cap = cv2.VideoCapture(path)
     ret = True
